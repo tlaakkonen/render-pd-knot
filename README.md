@@ -17,13 +17,18 @@ Render the trefoil to an SVG:
 ./render-pd-knot.py -s 3_1 -o trefoil.svg
 ```
 
+The same thing but from a PD code:
+```
+./render-pd-knot.py -p "1,4,2,5;3,6,4,1;5,2,6,3" -o trefoil.svg
+```
+
 ### Notebook Example
 
 Render a random link with GPU acceleration:
 ```python
 >>> import snappy, render_pd_knot
 >>> link = snappy.random_link(50)
->>> emb = render_pd_knot.find_embedding(link, device='cuda')
+>>> emb = render_pd_knot.find_embedding(link.PD_code(), device='cuda')
 >>> render_pd_knot.render_to_figure(emb)
 ```
 
